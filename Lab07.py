@@ -30,12 +30,13 @@ def membuat_jadwal():
 # Fungsi untuk menampilkan tujuan akhir dari KA
 def info_tujuan(jadwal):
 
-    tujuan_akhir = set()
+    my_set = set()
 
+    print("KA di stasiun ini memiliki tujuan akhir:")
     for tujuan in jadwal:
-        tujuan_akhir.add(tujuan["tujuan_akhir"])
-
-    return tujuan_akhir
+        my_set.add(tujuan['tujuan_akhir'])
+    
+    return my_set
 
 # Fungsi untuk menampilkan tujuan kelas KA
 def tujuan_kelas(input,jadwal):
@@ -75,13 +76,24 @@ def tujuan_kelas(input,jadwal):
 
 
 # Fungsi untuk mencari jadwal 
-def tujuan_jam():
+def tujuan_jam(input,jadwal):
 
     # TUJUAN_JAM <tujuan_akhir> <jam_keberangkatan>
+    input_tujuan_akhir = input[1]
+    input_jam_keberangkatan = int(input[2])
 
+    ka_pilihan = []
+    for ka in jadwal:
+        tujuan_akhir_ka = ka['tujuan_akhir']
+        jam_keberangkatan_ka = ka['jam_keberangkatan']
+        if tujuan_akhir_ka == input_tujuan_akhir and jam_keberangkatan_ka <= input_jam_keberangkatan:
+            ka_pilihan.append(ka)
+            print(f"KA {ka['nomor_ka']} berangkat pukul {ka['jam_keberangkatan']} dengan harga tiket {ka['harga']}") 
 
+    if len(ka_pilihan) == 0:
+        print ("TIdak ada jadwal KA yang sesuai")
 
-    return None
+    return ka_pilihan
 
 jadwal_semua = membuat_jadwal()
 
@@ -92,19 +104,26 @@ print(
 while True:
     user_input = input("Masukkan perintah: ")
     if user_input == "INFO_TUJUAN":
-        a = info_tujuan(jadwal_semua)
-        print(a)
+        first = info_tujuan(jadwal_semua)
+        for tujuan in first:
+            print(tujuan)
     elif user_input.startswith("TUJUAN_KELAS"):
-        temp = user_input.split()
-        if len(temp) < 2:
+        temp_tujuan_kelas = user_input.split()
+        if len(temp_tujuan_kelas) < 2:
             print("Perintah yang dimasukkan tidak valid")
         else:
-            b = tujuan_kelas(temp, jadwal_semua)
-    elif user_input == 3:
-        tujuan_jam()
+            second = tujuan_kelas(temp_tujuan_kelas, jadwal_semua)
+    elif user_input.startswith("TUJUAN_JAM"):
+        temp_tujuan_jam = user_input.split()
+        if len(temp_tujuan_jam) < 2:
+            print("Perintah yang dimasukkan tidak valid")
+        else:
+            third = tujuan_jam(temp_tujuan_jam,jadwal_semua)
     elif user_input == "EXIT":
         print("Terima kasih sudah menggunakan program ini!")
         break
+    else:
+        print("Perintah yang dimasukkan tidak valid")
 
 
 
